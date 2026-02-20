@@ -1,0 +1,192 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --red: #e8202a;
+  --red-dark: #b81820;
+  --black: #0a0a0a;
+  --dark: #111111;
+  --dark2: #1a1a1a;
+  --dark3: #222222;
+  --grey: #888888;
+  --light: #f0f0f0;
+  --white: #ffffff;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-barlow), "Barlow", sans-serif;
+  background: var(--black);
+  color: var(--white);
+  overflow-x: hidden;
+}
+
+/* ---- Clip-path button utilities ---- */
+.btn-clip-sm {
+  clip-path: polygon(6px 0%, 100% 0%, calc(100% - 6px) 100%, 0% 100%);
+}
+
+.btn-clip-md {
+  clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+}
+
+.btn-clip-lg {
+  clip-path: polygon(10px 0%, 100% 0%, calc(100% - 10px) 100%, 0% 100%);
+}
+
+/* ---- Section label red line ---- */
+.section-label::before {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 2px;
+  background: var(--red);
+}
+
+/* ---- Hero eyebrow red line ---- */
+.hero-eyebrow::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  background: var(--red);
+}
+
+/* ---- Service card underline animation ---- */
+.service-card::before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: var(--red);
+  transition: width 0.4s ease;
+}
+
+.service-card:hover::before {
+  width: 100%;
+}
+
+/* ---- Hero CTA fill animation ---- */
+.btn-hero-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--red);
+  transform: translateX(-101%);
+  transition: transform 0.3s ease;
+}
+
+.btn-hero-fill:hover::before {
+  transform: translateX(0);
+}
+
+/* ---- About image bottom red bar ---- */
+.about-img-wrapper::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: var(--red);
+}
+
+/* ---- Gallery item red overlay on hover ---- */
+.gallery-overlay::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(232, 32, 42, 0);
+  transition: background 0.3s;
+}
+
+.gallery-overlay:hover::after {
+  background: rgba(232, 32, 42, 0.12);
+}
+
+/* ---- CTA section background watermark text ---- */
+.cta-watermark::before {
+  content: "JOIN NOW";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--font-bebas-neue), "Bebas Neue", sans-serif;
+  font-size: 300px;
+  color: rgba(0, 0, 0, 0.08);
+  white-space: nowrap;
+  pointer-events: none;
+  letter-spacing: 20px;
+}
+
+/* ---- Navbar link underline ---- */
+.nav-link-underline::after {
+  content: "";
+  position: absolute;
+  bottom: -3px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--red);
+  transform: scaleX(0);
+  transition: transform 0.2s;
+}
+
+.nav-link-underline:hover::after,
+.nav-link-underline.active::after {
+  transform: scaleX(1);
+}
+
+/* ---- Quote mark watermark ---- */
+.quote-watermark::before {
+  content: '"';
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-family: var(--font-bebas-neue), "Bebas Neue", sans-serif;
+  font-size: 80px;
+  color: rgba(232, 32, 42, 0.1);
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--black);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--dark3);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--red);
+}
+
+/* ---- Modal backdrop ---- */
+.modal-backdrop {
+  background: rgba(0, 0, 0, 0.8);
+  backdrop-filter: blur(4px);
+}
+
+/* ---- Lightbox ---- */
+.lightbox-backdrop {
+  background: rgba(0, 0, 0, 0.95);
+}
